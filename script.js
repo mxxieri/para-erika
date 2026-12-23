@@ -235,7 +235,7 @@ function writeNext(){
 
             current++;
 
-            setTimeout(writeNext,450);
+            setTimeout(writeNext,650);
 
         }
 
@@ -269,7 +269,7 @@ function typeText(element,text,callback){
 
         }
 
-    },22);
+    },32);
 
 }
 
