@@ -306,8 +306,8 @@ PAPEL
 
     linear-gradient(
     to bottom,
-    #f7f1e4,
-    #efe5d1
+    #eee0fa,
+    #d9bce9
     );
 
     border-radius:12px;
@@ -369,7 +369,7 @@ PAPEL
 
     border:
 
-    1px solid rgba(100,80,45,.12);
+    1px solid rgba(100,65,130,.22);
 
 }
 
@@ -395,7 +395,7 @@ CARTA
 
     "Cormorant Garamond",serif;
 
-    color:#3a2f24;
+    color:#422d50;
 
     font-size:3rem;
 
@@ -407,7 +407,7 @@ CARTA
 
 #paperContent p{
 
-    color:#2d2d2d;
+    color:#35283e;
 
     font-family:
 
@@ -471,7 +471,7 @@ SELECCIÓN
 
 ::selection{
 
-    background:#d7c18f;
+    background:#c5a1df;
 
     color:#222;
 
