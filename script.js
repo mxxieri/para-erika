@@ -199,6 +199,21 @@ ESCRIBIR TEXTO
 ==========================================================*/
 
 let current=0;
+let followingLetter=false;
+
+function followLetter(){
+    if(!followingLetter) return;
+    const target=Math.max(0,paperContent.scrollHeight-paperContent.clientHeight);
+    const distance=target-paperContent.scrollTop;
+    if(Math.abs(distance)>0.5){
+        paperContent.scrollTop+=Math.sign(distance)*Math.min(Math.abs(distance),Math.max(1,Math.abs(distance)*0.055));
+    }
+    if(current<all.length || Math.abs(distance)>0.5){
+        requestAnimationFrame(followLetter);
+    }else{
+        followingLetter=false;
+    }
+}
 
 function writeNext(){
 
@@ -242,7 +257,7 @@ function typeText(element,text,callback){
 
         element.innerHTML=text.substring(0,i);
 
-        paperContent.scrollTop=paperContent.scrollHeight;
+        // El desplazamiento se suaviza en el ciclo de animación.
 
         i++;
 
@@ -268,6 +283,9 @@ startButton.addEventListener("click",()=>{
 
     setTimeout(()=>{
 
+        if(followingLetter || current>0) return;
+        followingLetter=true;
+        requestAnimationFrame(followLetter);
         writeNext();
 
     },900);
