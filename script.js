@@ -174,15 +174,9 @@ MÁQUINA DE ESCRIBIR
 
 ==========================================================*/
 
-const paragraphs=document.querySelectorAll("#paperContent p");
+const paperContent=document.getElementById("paperContent");
 
-const title=document.querySelector("#paperContent h2");
-
-const signature=document.querySelector(".signature");
-
-const love=document.querySelector(".love");
-
-const all=[title,...paragraphs,love,signature];
+const all=Array.from(paperContent.querySelectorAll("h2, p"));
 
 const originals=[];
 
@@ -193,6 +187,8 @@ all.forEach(item=>{
     item.innerHTML="";
 
     item.style.opacity="1";
+
+    item.hidden=true;
 
 });
 
@@ -211,6 +207,8 @@ function writeNext(){
         return;
 
     }
+
+    all[current].hidden=false;
 
     typeText(
 
@@ -244,7 +242,7 @@ function typeText(element,text,callback){
 
         element.innerHTML=text.substring(0,i);
 
-        paper.scrollTop=paper.scrollHeight;
+        paperContent.scrollTop=paperContent.scrollHeight;
 
         i++;
 
